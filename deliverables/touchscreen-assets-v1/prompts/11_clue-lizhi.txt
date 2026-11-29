@@ -1,0 +1,4 @@
+仅精确修改提供的荔枝寻找线索重画图。保留右侧3颗真实近球形荔枝、红色鳞斑状圆钝突起、小枝条、色彩、光照及3D卡通插画风格。
+把左侧叶片明确改成一片偶数羽状复叶，共4枚绿色狭长小叶，沿一根细绿色叶轴分成上下两对，每对左右各一枚，末端没有单独的小叶。请去掉当前画面最上面那一枚大叶；保留其余4枚，并整理成2对，顶部叶轴自然收尾而不是接一枚叶。每枚小叶完整可见，不能重叠隐藏。
+An EVEN-PINNATE compound leaf with exactly FOUR leaflets in TWO opposed PAIRS on one green rachis. NO terminal leaflet. Remove the extra uppermost fifth leaflet. The two pairs and all four leaflets must be visually countable.
+整个枝叶和3颗果实完整放在1024×1024透明画布内，四周留64px透明空白，最长边最终1024。真正透明alpha，不是黑色、白色、灰色或棋盘格背景；没有场景、地面或投影。只画单个自然植物线索，不拟人化，不画脸、手脚、人物、宫廷、书本、任何文字数字、水印、气泡、按钮或框。不得裁切或拆层原始reference示意图；输入是已经重画的新原稿，请作为新图精确修正。

@@ -1,0 +1,381 @@
+{
+  "image_count": 13,
+  "source_reference_count": 33,
+  "all_original_references_match_docx": true,
+  "full_dialogue_paragraphs": 10,
+  "all_dialogue_exact_match": true,
+  "generation_model": "gpt-image-2.5-sunburst",
+  "image_path": "company gateway reference-based redraw via bundled CLI",
+  "checks": [
+    {
+      "file": "characters/character-beiyezong.png",
+      "width": 1600,
+      "height": 2000,
+      "mode": "RGBA",
+      "sha256": "a258aa5fa3704e86ed76f25b78c0379964d7f711fc5d7dea9d5b2d1a282a18d1",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 2205430,
+      "subject_bbox": [
+        304,
+        480,
+        1296,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80
+    },
+    {
+      "file": "characters/character-keke.png",
+      "width": 1600,
+      "height": 2000,
+      "mode": "RGBA",
+      "sha256": "3bbdbd4db9de77f615e76966bb4b533135d59d27a87e53a8a873af8b570390c0",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 2371392,
+      "subject_bbox": [
+        336,
+        480,
+        1263,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80
+    },
+    {
+      "file": "characters/character-lizhi.png",
+      "width": 1600,
+      "height": 2000,
+      "mode": "RGBA",
+      "sha256": "70fe5674016623b0fdf2e81813a5106cda015817d339a001999746e75cabfba9",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 1991365,
+      "subject_bbox": [
+        151,
+        480,
+        1448,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80
+    },
+    {
+      "file": "characters/character-pingpo.png",
+      "width": 1600,
+      "height": 2000,
+      "mode": "RGBA",
+      "sha256": "cdbfda60f5585904e6c737e18fea801637d1ee08fd08f6e1726e12b77badd777",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 2169508,
+      "subject_bbox": [
+        75,
+        480,
+        1524,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80
+    },
+    {
+      "file": "characters/character-zhulongcao.png",
+      "width": 1600,
+      "height": 2000,
+      "mode": "RGBA",
+      "sha256": "88d288605acc7e1929d7676148ea66857aee272b1f2c69504facf90d7bd21d48",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 2375755,
+      "subject_bbox": [
+        305,
+        480,
+        1294,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80
+    },
+    {
+      "file": "clues/clue-beiyezong.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "039009a37723779db3c43d2bd9fcf63dd96a85d28428541e51ad466b744b5f8d",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 559733,
+      "subject_bbox": [
+        64,
+        87,
+        960,
+        936
+      ],
+      "subject_height": 849,
+      "bottom_margin": 88
+    },
+    {
+      "file": "clues/clue-keke.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "4cc00a496ea10b2bfd3cf1cb241a4d3dfe70f912beab3872eaaef42d3fb3974a",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 618747,
+      "subject_bbox": [
+        64,
+        73,
+        960,
+        951
+      ],
+      "subject_height": 878,
+      "bottom_margin": 73
+    },
+    {
+      "file": "clues/clue-lizhi.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "6d92758e3b174ed37723010132d109cbb34cf473db735df584ef2e26843f080f",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 784885,
+      "subject_bbox": [
+        64,
+        148,
+        960,
+        875
+      ],
+      "subject_height": 727,
+      "bottom_margin": 149
+    },
+    {
+      "file": "clues/clue-pingpo.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "c63fc06b34ac197e9d8ddbc28409e3a0386de7294c5148be4cb5e8b7e3945914",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 656274,
+      "subject_bbox": [
+        64,
+        134,
+        960,
+        889
+      ],
+      "subject_height": 755,
+      "bottom_margin": 135
+    },
+    {
+      "file": "clues/clue-zhulongcao.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "5bd5e40a60ecb2fe72052f1bd022974c10d71786390903695e5b654fb42a4359",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 806048,
+      "subject_bbox": [
+        160,
+        64,
+        863,
+        960
+      ],
+      "subject_height": 896,
+      "bottom_margin": 64
+    },
+    {
+      "file": "clues/pingpo-pod-closed.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "bae3dfa648e7e1daa1fd40fccfaef676deca91bbc595a0911f3db3c9ca56e04b",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 634682,
+      "subject_bbox": [
+        64,
+        86,
+        960,
+        937
+      ],
+      "subject_height": 851,
+      "bottom_margin": 87
+    },
+    {
+      "file": "clues/pingpo-pod-open.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "6c836bb51cbadc92920d2e1f4e028e85e0da3eaa9883c289aed8cf1285f1aa42",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "transparent_pixels": 639413,
+      "subject_bbox": [
+        64,
+        96,
+        960,
+        928
+      ],
+      "subject_height": 832,
+      "bottom_margin": 96
+    },
+    {
+      "file": "scene-home.jpg",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "sha256": "26baa5008b636a1eec8b31eb8823bfd08c273578595553638b6cc95167cba7da",
+      "opaque": true
+    }
+  ],
+  "references": [
+    {
+      "file": "image1.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image10.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image11.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image12.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image13.jpeg",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image14.jpeg",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image15.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image16.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image17.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image18.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image19.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image2.jpeg",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image20.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image21.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image22.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image23.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image24.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image25.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image26.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image27.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image28.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image29.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image3.jpeg",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image30.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image31.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image32.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image33.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image4.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image5.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image6.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image7.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image8.png",
+      "matches_original_docx": true
+    },
+    {
+      "file": "image9.png",
+      "matches_original_docx": true
+    }
+  ]
+}
