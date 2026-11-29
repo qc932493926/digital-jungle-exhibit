@@ -1,0 +1,1028 @@
+{
+  "model": "gpt-image-2.5-sunburst",
+  "workflow": "Company gateway reference redraw using bundled imagegen CLI",
+  "new_png_count": 43,
+  "replaced_png_count": 1,
+  "expression_frame_count": 41,
+  "all_image_count": 56,
+  "frames_by_plant": {
+    "pingpo": 5,
+    "zhulongcao": 9,
+    "beiyezong": 9,
+    "keke": 9,
+    "lizhi": 9
+  },
+  "app_changed": false,
+  "reference_changed": false,
+  "other_12_original_images_changed": false,
+  "protected_baseline_count": 98,
+  "protected_existing_changes": [
+    "deliverables/touchscreen-assets-v1/characters/character-beiyezong.png"
+  ],
+  "previous_validation_note": "Original validation.json describes the initial 13 images; only the beiyezong checksum is superseded. Use this supplemental report for the replacement and all new images.",
+  "checks": [
+    {
+      "file": "characters/pingpo/haixiu.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        196,
+        480,
+        1403,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "76c32cb3c96fe9ac2576fc5e67b1135e7b1faa354434942d69f400993c3627c5",
+      "plant": "pingpo",
+      "frame": "haixiu",
+      "label": "害羞"
+    },
+    {
+      "file": "characters/pingpo/haoqi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        168,
+        480,
+        1432,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "5f9670511215ce75eb0ca093072b62d2ea36ba6a317c0a788498b0783982ae25",
+      "plant": "pingpo",
+      "frame": "haoqi",
+      "label": "好奇"
+    },
+    {
+      "file": "characters/pingpo/zhayan.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        136,
+        480,
+        1464,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "4576494bb15da4a3e6450c7fa68f77f915846acc609307933637582ccc6da512",
+      "plant": "pingpo",
+      "frame": "zhayan",
+      "label": "眨眼"
+    },
+    {
+      "file": "characters/pingpo/huishou.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        136,
+        480,
+        1464,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "8898992885813c9a56ce256639b2cda9d217d453f43a92d9f325c5d1c5b5cf94",
+      "plant": "pingpo",
+      "frame": "huishou",
+      "label": "挥手"
+    },
+    {
+      "file": "characters/pingpo/tantou.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        64,
+        480,
+        1536,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "791cef051ce2fbc0e43f1687a6f3576467bfe1bf11ec53f88ed8664cff49f7f8",
+      "plant": "pingpo",
+      "frame": "tantou",
+      "label": "探头"
+    },
+    {
+      "file": "characters/zhulongcao/shenmi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        305,
+        480,
+        1295,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "ed34c5c7744c477e880c09397dc1357012fda6cec529db100c6d5498a5c5b9dd",
+      "plant": "zhulongcao",
+      "frame": "shenmi",
+      "label": "神秘"
+    },
+    {
+      "file": "characters/zhulongcao/haoqi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        330,
+        480,
+        1270,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "dd2ff7524e310116d47610813508638d2ef874512ef7f0a364eca2e6f0980df8",
+      "plant": "zhulongcao",
+      "frame": "haoqi",
+      "label": "好奇"
+    },
+    {
+      "file": "characters/zhulongcao/deyi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        303,
+        480,
+        1297,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "746e7164f132efb30412e988e82c4827d3ff647fbb0ae51f9885f8df0d58359c",
+      "plant": "zhulongcao",
+      "frame": "deyi",
+      "label": "得意"
+    },
+    {
+      "file": "characters/zhulongcao/jingxi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        342,
+        480,
+        1257,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "b18f2e9f023f5d3625c123281ae1d3cb2d26bfd4eac01ae299f7c3fb5ac407e0",
+      "plant": "zhulongcao",
+      "frame": "jingxi",
+      "label": "惊喜"
+    },
+    {
+      "file": "characters/zhulongcao/kaixin.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        291,
+        480,
+        1308,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "44279057b8a3a3dd1ed2437a93b251f2685054a77880738dee2a38597344e544",
+      "plant": "zhulongcao",
+      "frame": "kaixin",
+      "label": "开心"
+    },
+    {
+      "file": "characters/zhulongcao/zhaoshou.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        277,
+        480,
+        1323,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "9571569c82255b860bbc0d48906a40fc31f229471c496bade8445748e89070af",
+      "plant": "zhulongcao",
+      "frame": "zhaoshou",
+      "label": "招手"
+    },
+    {
+      "file": "characters/zhulongcao/zhixiang-buchonglong.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        287,
+        480,
+        1313,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "3cac6cc16a58c9976878b48c85c008206f006ae82a40b6ee587a810492925e9e",
+      "plant": "zhulongcao",
+      "frame": "zhixiang-buchonglong",
+      "label": "指向捕虫笼"
+    },
+    {
+      "file": "characters/zhulongcao/chayao.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        307,
+        480,
+        1293,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "3d742de20f12fa874fee1037b237ac9e696f95abb9517b9d638becb737c6f8e3",
+      "plant": "zhulongcao",
+      "frame": "chayao",
+      "label": "叉腰"
+    },
+    {
+      "file": "characters/zhulongcao/tantou.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        310,
+        480,
+        1290,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "c226266070aa79d18addea0a0b19128864416dfe32439866f3fbff605c9e52dc",
+      "plant": "zhulongcao",
+      "frame": "tantou",
+      "label": "从敞开的笼身探出头"
+    },
+    {
+      "file": "characters/beiyezong/sikao.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        315,
+        480,
+        1284,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "0939462d9eab55a20fbc8029b0c87a7672a220cebbc65f77cd6eaad0780bcd1b",
+      "plant": "beiyezong",
+      "frame": "sikao",
+      "label": "思考"
+    },
+    {
+      "file": "characters/beiyezong/haoqi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        307,
+        480,
+        1293,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "241416d701e401dd7d55d432f42cfc5a7bfcddf14b1061300d8d2fa3228606a3",
+      "plant": "beiyezong",
+      "frame": "haoqi",
+      "label": "好奇"
+    },
+    {
+      "file": "characters/beiyezong/deyi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        308,
+        480,
+        1292,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "2d19631371596df4f85aa4543c2b8802e1a85171f0d0462577ca85f01a87f73e",
+      "plant": "beiyezong",
+      "frame": "deyi",
+      "label": "得意"
+    },
+    {
+      "file": "characters/beiyezong/jingxi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        307,
+        480,
+        1293,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "da4977cab45ed5f171b95089fc43040bad230560475901e637736e7a298a85fa",
+      "plant": "beiyezong",
+      "frame": "jingxi",
+      "label": "惊喜"
+    },
+    {
+      "file": "characters/beiyezong/zhuanzhu.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        315,
+        480,
+        1284,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "950689ecffa1859e1c5e8760f3b80b0e783f31ea4fa14cdc538111b85900a98b",
+      "plant": "beiyezong",
+      "frame": "zhuanzhu",
+      "label": "专注"
+    },
+    {
+      "file": "characters/beiyezong/tuosai.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        293,
+        480,
+        1306,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "dc1f3518639e6e23c2ec2d7e2e37c3129905edd801c9ca4b121f5e6ccd643e6b",
+      "plant": "beiyezong",
+      "frame": "tuosai",
+      "label": "托腮"
+    },
+    {
+      "file": "characters/beiyezong/weixiao-zhaoshou.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        307,
+        480,
+        1292,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "2f78b6230dca8f93bd23f12ebdb82f74c5973ecff73cb74db04beac3fb610020",
+      "plant": "beiyezong",
+      "frame": "weixiao-zhaoshou",
+      "label": "微笑招手"
+    },
+    {
+      "file": "characters/beiyezong/qinghui-shanye.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        298,
+        480,
+        1301,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "a9b5541299abe372fae48a29636538716e9aa7897f49ca09ad70f7829cd7c2d5",
+      "plant": "beiyezong",
+      "frame": "qinghui-shanye",
+      "label": "轻挥扇叶"
+    },
+    {
+      "file": "characters/beiyezong/tiebi-keye.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        315,
+        480,
+        1285,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "9d1cc2002fe8ce033dab20864973dc5de083124051ec38f6b5a55c0a3d92f48a",
+      "plant": "beiyezong",
+      "frame": "tiebi-keye",
+      "label": "铁笔刻在细长贝叶上"
+    },
+    {
+      "file": "characters/keke/shenmi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        348,
+        480,
+        1252,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "25acb573011cf8066d84a3067ca6dd386a4a4e59a2c8bac7150bf04980649b9b",
+      "plant": "keke",
+      "frame": "shenmi",
+      "label": "神秘"
+    },
+    {
+      "file": "characters/keke/haoqi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        333,
+        480,
+        1266,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "0ec763df6a51cb5c2f88d516ca3b7d804b21860566ae33031da01b4837ec95ca",
+      "plant": "keke",
+      "frame": "haoqi",
+      "label": "好奇"
+    },
+    {
+      "file": "characters/keke/deyi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        364,
+        480,
+        1235,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "9e957997933cfe9daaef9613699a04676b271f7430093939c96daa8495c93cb5",
+      "plant": "keke",
+      "frame": "deyi",
+      "label": "得意"
+    },
+    {
+      "file": "characters/keke/jingxi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        354,
+        480,
+        1246,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "816151ec25f9469d9fccd89a94910326d6ff69ade22be5c192a3f10cdf37db4c",
+      "plant": "keke",
+      "frame": "jingxi",
+      "label": "惊喜"
+    },
+    {
+      "file": "characters/keke/kaixin.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        291,
+        480,
+        1309,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "51a91de6cb96c2179837f6ec4e37719a1183bdc4729b1eac07ddf8ea6122a3d0",
+      "plant": "keke",
+      "frame": "kaixin",
+      "label": "开心"
+    },
+    {
+      "file": "characters/keke/zhaoshou.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        332,
+        480,
+        1267,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "dc3b0eda05c8e9cf8788ffb216f47fe8deeb28f7b27de8b0537f00e5edce8bba",
+      "plant": "keke",
+      "frame": "zhaoshou",
+      "label": "招手"
+    },
+    {
+      "file": "characters/keke/chayao.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        345,
+        480,
+        1254,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "715ccd197f2aa8fe52e4c733b5787b97b28fe899a4e54d5260349e2d917418b2",
+      "plant": "keke",
+      "frame": "chayao",
+      "label": "叉腰"
+    },
+    {
+      "file": "characters/keke/zhanshi-baizhongzi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        317,
+        480,
+        1282,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "998d6a7ab94a5dd818f3e2b6cf60a17cdb8ef4f159bda437fb8dd78a1053fc8b",
+      "plant": "keke",
+      "frame": "zhanshi-baizhongzi",
+      "label": "展示一颗白瓤种子"
+    },
+    {
+      "file": "characters/keke/zhixiang-guoshi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        288,
+        480,
+        1311,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "642173b387302ba8bb5fb8a8a0dc4e5d144b3bbfa8416e9a78f2674e26703621",
+      "plant": "keke",
+      "frame": "zhixiang-guoshi",
+      "label": "指向果实"
+    },
+    {
+      "file": "characters/lizhi/shenqi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        284,
+        480,
+        1315,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "3c84d3b208f6bfd0d6ee5aa9db5f45b0b2bf93d5c06662342dba1e7d3b973f2b",
+      "plant": "lizhi",
+      "frame": "shenqi",
+      "label": "神气"
+    },
+    {
+      "file": "characters/lizhi/haoqi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        254,
+        480,
+        1345,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "32c57a52423ba2f0e96897e82a656b0752e669edd069f38625460cf725f79d9e",
+      "plant": "lizhi",
+      "frame": "haoqi",
+      "label": "好奇"
+    },
+    {
+      "file": "characters/lizhi/deyi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        253,
+        480,
+        1347,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "d97bef30e4f945fbf6d11990c1f610072bc9246a178487ef9ec1e4e61d7c2032",
+      "plant": "lizhi",
+      "frame": "deyi",
+      "label": "得意"
+    },
+    {
+      "file": "characters/lizhi/zhaoji.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        266,
+        480,
+        1333,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "e1b4a7c49f36e40aa7eda83e3e522c4011732f95ffdd58a5a5acbe152a377f21",
+      "plant": "lizhi",
+      "frame": "zhaoji",
+      "label": "着急"
+    },
+    {
+      "file": "characters/lizhi/jingxi.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        276,
+        480,
+        1324,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "24b854ff9e46c61dfa17d9f996b454bb54e9597e4f8adce123a0c026f1c92cb1",
+      "plant": "lizhi",
+      "frame": "jingxi",
+      "label": "惊喜"
+    },
+    {
+      "file": "characters/lizhi/kaixin.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        161,
+        480,
+        1438,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "d2cb9d9c1d7057e8b978df9bd4b5005e3a66ee68620f8aa12a696a3d354796ed",
+      "plant": "lizhi",
+      "frame": "kaixin",
+      "label": "开心"
+    },
+    {
+      "file": "characters/lizhi/zhaoshou.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        203,
+        480,
+        1396,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "89bae2420efd386f0548b469ddaa3023e0fa8eeb66a9bd45c4d47e556d14c52f",
+      "plant": "lizhi",
+      "frame": "zhaoshou",
+      "label": "招手"
+    },
+    {
+      "file": "characters/lizhi/chayao.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        241,
+        480,
+        1359,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "bd5c2ad9a1b4ecbe03337d5811f58ed22c0f824dd13dd0f2c00423714f3828ab",
+      "plant": "lizhi",
+      "frame": "chayao",
+      "label": "叉腰"
+    },
+    {
+      "file": "characters/lizhi/kongbai-xianzhuangshu.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        263,
+        480,
+        1336,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "90d32ad6935e347c52e313e727a5f6fe94218011d1bb5701d9c7041f5cf81ec1",
+      "plant": "lizhi",
+      "frame": "kongbai-xianzhuangshu",
+      "label": "拿着空白线装小书"
+    },
+    {
+      "file": "clues/clue-keke-cut.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        65,
+        64,
+        959,
+        960
+      ],
+      "subject_height": 896,
+      "bottom_margin": 64,
+      "sha256": "c41c96ad3155dd89df26185365e98b05bd37b099ac07a23b9c2cf30d8f02aec2"
+    },
+    {
+      "file": "clues/clue-lizhi-cut.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        64,
+        153,
+        960,
+        871
+      ],
+      "subject_height": 718,
+      "bottom_margin": 153,
+      "sha256": "dc8dc1754d67f3d804ebe6e889d68df45b142138d627789bcf3ff0e50c877501"
+    },
+    {
+      "file": "characters/character-beiyezong.png",
+      "size": [
+        1600,
+        2000
+      ],
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_corners": true,
+      "subject_bbox": [
+        308,
+        480,
+        1291,
+        1920
+      ],
+      "subject_height": 1440,
+      "bottom_margin": 80,
+      "sha256": "5afae8481350c7ef9c0401e7ca12fbbce83dbacd85c7fd73ab5d213c79fb489a"
+    }
+  ]
+}
