@@ -68,8 +68,20 @@ export function useExhibit() {
     }
   }
 
-  /** 地图页「返回」按钮 */
+  /** 地图页「返回」按钮：回主界面 */
   function backHome() {
+    reset()
+  }
+
+  /**
+   * 退回上一步。
+   * 亮相、发现 → 主界面；故事、邀请 → 亮相（故事已播过，不再自动重播）。
+   */
+  function back() {
+    if (stage.value === 'story' || stage.value === 'invite') {
+      stage.value = 'greeted'
+      return
+    }
     reset()
   }
 
@@ -86,5 +98,6 @@ export function useExhibit() {
     invite,
     toMap,
     backHome,
+    back,
   }
 }

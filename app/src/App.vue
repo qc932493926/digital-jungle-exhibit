@@ -50,8 +50,6 @@ const plant = computed(() => exhibit.currentPlant.value)
 
 function onDiscover(id: PlantId) {
   exhibit.discover(id)
-  // 触发动作后进入角色亮相
-  setTimeout(() => exhibit.greet(), 900)
 }
 </script>
 
@@ -60,10 +58,12 @@ function onDiscover(id: PlantId) {
     <div class="canvas" :style="wrapperStyle">
       <!-- 主界面 -->
       <SceneHome
-        v-if="stage === 'home'"
+        v-if="stage === 'home' || stage === 'found'"
         :discovered="exhibit.discovered.value"
         :active-id="exhibit.current.value"
+        :found="stage === 'found'"
         @discover="onDiscover"
+        @greet="exhibit.greet()"
       />
 
       <!-- 角色流程：发现 → 亮相 → 故事 → 邀请 -->
@@ -73,7 +73,9 @@ function onDiscover(id: PlantId) {
         :stage="stage as 'found' | 'greeted' | 'story' | 'invite'"
         @greet="exhibit.greet()"
         @play="exhibit.playStory()"
-        @invite="exhibit.toMap()"
+        @ended="exhibit.invite()"
+        @find="exhibit.toMap()"
+        @back="exhibit.back()"
       />
 
       <!-- 地图索引 -->

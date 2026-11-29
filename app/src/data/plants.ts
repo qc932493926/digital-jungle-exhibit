@@ -67,7 +67,7 @@ export const PLANTS: Plant[] = [
     video: '/media/pingpo.mp4',
     videoBase: 'pingpo',
     location: '热带花果馆',
-    hotspot: { x: 86, y: 46 },
+    hotspot: { x: 84, y: 38 },
     constraints: ['A-01', 'A-02', 'A-04', 'U-01', 'U-02', 'U-03'],
   },
   {
@@ -90,7 +90,7 @@ export const PLANTS: Plant[] = [
     video: '/media/zhulongcao.mp4',
     videoBase: 'zhulongcao',
     location: '食虫植物馆',
-    hotspot: { x: 74, y: 38 },
+    hotspot: { x: 68, y: 70 },
     constraints: ['B-02', 'B-03', 'B-05', 'U-01', 'U-02', 'U-03'],
   },
   {
@@ -114,7 +114,7 @@ export const PLANTS: Plant[] = [
     video: '/media/beiyezong.mp4',
     videoBase: 'beiyezong',
     location: '热带花果馆',
-    hotspot: { x: 18, y: 55 },
+    hotspot: { x: 16, y: 62 },
     constraints: ['C-01', 'C-02', 'C-03', 'U-01', 'U-02', 'U-03'],
   },
   {
@@ -138,7 +138,7 @@ export const PLANTS: Plant[] = [
     video: '/media/keke.mp4',
     videoBase: 'keke',
     location: '热带花果馆',
-    hotspot: { x: 30, y: 40 },
+    hotspot: { x: 34, y: 74 },
     constraints: ['D-02', 'D-03', 'D-04', 'U-01', 'U-02', 'U-03'],
   },
   {
@@ -162,7 +162,7 @@ export const PLANTS: Plant[] = [
     video: '/media/lizhi.mp4',
     videoBase: 'lizhi',
     location: '热带花果馆',
-    hotspot: { x: 62, y: 62 },
+    hotspot: { x: 50, y: 78 },
     constraints: ['E-02', 'E-03', 'E-05', 'U-01', 'U-02', 'U-03'],
   },
 ]

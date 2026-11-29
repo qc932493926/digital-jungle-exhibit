@@ -14,7 +14,39 @@
  */
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import gsap from 'gsap'
-import type { Plant } from '../data/plants'
+import type { Plant, PlantId } from '../data/plants'
+
+/** 成片未落地前，用已生成的分镜短片按顺序播。贝叶棕、可可、荔枝还没有片段。 */
+const STORY_CLIPS: Partial<Record<PlantId, string[]>> = {
+  pingpo: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `/clips/pingpo-0${n}.mp4`),
+  zhulongcao: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `/clips/zhulongcao-0${n}.mp4`),
+}
+
+/** 与片段对齐的旁白。左上角跟这一句走，不固定显示整条故事的标题。 */
+const NARRATION: Partial<Record<PlantId, string[]>> = {
+  pingpo: [
+    '七姐诞的供桌上，为什么会有这种红果？',
+    '它就是苹婆，也叫凤眼果。',
+    '果期恰在夏末秋初。',
+    '红皮黑籽，形似凤眼。',
+    '岭南姑娘用它向七姐乞巧。',
+    '祈求心灵手巧，生活美满。',
+    '它因此得名七姐果。',
+    '苹婆结实率不高，供品常不够。',
+    '近似的假苹婆，常被请来替代。',
+  ],
+  zhulongcao: [
+    '一只小瓶子挂在叶片末端。',
+    '笼盖一直敞开，为什么还能抓虫？',
+    '捕虫笼是一片特化的叶子。',
+    '蜜液与鲜艳的笼缘吸引昆虫。',
+    '湿滑的笼缘让它们滑落笼中。',
+    '笼液分解猎物，补给矿质营养。',
+    '研究者在广东珠海有了意外发现。',
+    '老化的笼液里，竟有蚊子孵化。',
+    '一处陷阱，一处成长的水域。',
+  ],
+}
 
 const props = defineProps<{
   plant: Plant
@@ -25,106 +57,141 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'greet'): void
   (e: 'play'): void
-  (e: 'invite'): void
+  (e: 'ended'): void
+  (e: 'find'): void
+  (e: 'back'): void
 }>()
 
 const videoRef = ref<HTMLVideoElement | null>(null)
+const audioRef = ref<HTMLAudioElement | null>(null)
 const charRef = ref<HTMLElement | null>(null)
 const bubbleRef = ref<HTMLElement | null>(null)
+const clipIndex = ref(0)
+const storyMissing = ref(false)
 
-/** 角色当前表情帧 */
-const expr = ref<string>('')
+const storyClips = computed(() => STORY_CLIPS[props.plant.id] ?? [])
+const storySrc = computed(() => storyClips.value[clipIndex.value] ?? props.plant.video)
+/** 旁白与片段同名：pingpo-02.mp4 → pingpo-02.mp3。画面文件本身无声。 */
+const narrationSrc = computed(() => {
+  const name = storySrc.value.split('/').pop()?.replace(/\.mp4$/i, '.mp3')
+  return storyClips.value.length && name ? `/narration/${name}` : ''
+})
+const currentLine = computed(() => NARRATION[props.plant.id]?.[clipIndex.value] ?? '')
 
-/** 表情帧候选：优先用切好的表情图，退化为角色本体 */
-const exprAsset = computed(() => `/assets/char/${props.plant.id}/${expr.value || 'idle'}.png`)
+/** 亮相用新画的单帧招手，不循环换图、不上下平移 */
+const SCENE_URL = '/exhibit-art/scene-home.jpg'
+
+/** 进亮相时先探头或好奇，停在招手。只换一次，不循环。 */
+const WAKE_POSE: Record<PlantId, [string, string]> = {
+  pingpo: ['pingpo/tantou.png', 'pingpo/huishou.png'],
+  zhulongcao: ['zhulongcao/tantou.png', 'zhulongcao/zhaoshou.png'],
+  beiyezong: ['beiyezong/haoqi.png', 'beiyezong/weixiao-zhaoshou.png'],
+  keke: ['keke/haoqi.png', 'keke/zhaoshou.png'],
+  lizhi: ['lizhi/haoqi.png', 'lizhi/zhaoshou.png'],
+}
+const poseFile = ref('')
+let wakeTimer: number | undefined
+
+function holdWave() {
+  poseFile.value = WAKE_POSE[props.plant.id][1]
+}
+
+function playWake() {
+  if (wakeTimer) window.clearTimeout(wakeTimer)
+  poseFile.value = WAKE_POSE[props.plant.id][0]
+  wakeTimer = window.setTimeout(holdWave, 700)
+}
+
+const exprAsset = computed(() => `/exhibit-art/characters/${poseFile.value || WAKE_POSE[props.plant.id][1]}`)
+
+onBeforeUnmount(() => {
+  if (wakeTimer) window.clearTimeout(wakeTimer)
+})
 
 watch(
   () => props.stage,
   async (s, old) => {
-    if (s === 'greeted' && old === 'found') {
+    if (s === 'greeted' && old !== 'story' && old !== 'invite') {
+      playWake()
       await nextTick()
-      // 角色从果实里探出 + 气泡弹入
-      gsap.fromTo(
-        charRef.value,
-        { x: 60, y: 40, scale: 0.82, opacity: 0 },
-        { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.7, ease: 'back.out(1.7)' },
-      )
+      gsap.fromTo(charRef.value, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power1.out' })
       gsap.fromTo(
         bubbleRef.value,
-        { scale: 0.7, opacity: 0, transformOrigin: 'left bottom' },
-        { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(2)', delay: 0.25 },
+        { opacity: 0 },
+        { opacity: 1, duration: 0.35, ease: 'power1.out', delay: 0.08 },
       )
-    }
-    if (s === 'invite' && old === 'story') {
-      await nextTick()
-      gsap.fromTo(
-        charRef.value,
-        { scale: 1, y: 0 },
-        { scale: 1.06, y: -14, duration: 0.5, ease: 'power2.out', yoyo: true, repeat: 1 },
-      )
+    } else if (s === 'greeted') {
+      holdWave()
     }
   },
+  { immediate: true },
 )
 
-/** 视频结束 → 出现寻找邀请 */
+async function startPlayback() {
+  const video = videoRef.value
+  if (!video || props.stage !== 'story' || storyMissing.value) return
+  const audio = audioRef.value
+  if (audio && narrationSrc.value) {
+    audio.src = narrationSrc.value
+    audio.currentTime = 0
+    audio.play().catch(() => {
+      /* 旁白被拦截时画面仍继续 */
+    })
+  }
+  try {
+    await video.play()
+  } catch {
+    video.muted = true
+    try {
+      await video.play()
+    } catch {
+      /* 浏览器仍拦截时保留画面 */
+    }
+  }
+}
+
+/** 一条片段结束：还有下一条就接上，否则进入寻找邀请 */
 function onVideoEnded() {
-  emit('invite')
+  if (clipIndex.value < storyClips.value.length - 1) {
+    clipIndex.value += 1
+    return
+  }
+  emit('ended')
 }
 
-/** 视频出错时不能卡死流程 */
+/** 没有成片、也没有分镜短片时停在全屏提示，不跳过 */
 function onVideoError() {
-  console.warn('[exhibit] 视频加载失败，跳过故事直接进入寻找邀请', props.plant.video)
-  emit('invite')
-}
-
-/** 循环播放角色待机动作 */
-let idleTween: gsap.core.Tween | null = null
-function startIdle() {
-  stopIdle()
-  if (!charRef.value) return
-  idleTween = gsap.to(charRef.value, {
-    y: -10,
-    duration: 1.6,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true,
-  })
-}
-function stopIdle() {
-  idleTween?.kill()
-  idleTween = null
+  if (storyClips.value.length === 0) {
+    storyMissing.value = true
+    return
+  }
+  console.warn('[exhibit] 分镜短片加载失败', storySrc.value)
 }
 
 watch(
   () => props.stage,
   (s) => {
-    if (s === 'greeted' || s === 'invite') startIdle()
-    else stopIdle()
+    if (s === 'story') {
+      clipIndex.value = 0
+      storyMissing.value = false
+      nextTick(() => startPlayback())
+    }
   },
   { immediate: true },
 )
 
-onBeforeUnmount(stopIdle)
-
-/** 眨眼：随机切换闭眼帧 */
-let blinkTimer: number | undefined
-function startBlink() {
-  blinkTimer = window.setInterval(() => {
-    if (props.stage !== 'greeted') return
-    expr.value = 'blink'
-    setTimeout(() => (expr.value = ''), 130)
-  }, 3200)
-}
-startBlink()
-onBeforeUnmount(() => {
-  if (blinkTimer) window.clearInterval(blinkTimer)
+watch(storySrc, () => {
+  if (props.stage === 'story') nextTick(() => startPlayback())
 })
+
 </script>
 
 <template>
   <div class="stage-wrap" :class="`stage-${stage}`">
     <!-- 背景 -->
-    <img class="bg" src="/assets/scene-greenhouse.jpg" alt="" />
+    <img v-if="stage !== 'story'" class="bg" :src="SCENE_URL" alt="" />
+
+    <button class="step-back" type="button" @click="emit('back')">返回</button>
 
     <!-- 角色（左下或右下） -->
     <img
@@ -132,10 +199,7 @@ onBeforeUnmount(() => {
       class="character"
       :src="exprAsset"
       :alt="`${plant.name}角色`"
-      :class="{
-        'is-pip': stage === 'story' || stage === 'invite',
-        'is-left': stage === 'greeted',
-      }"
+      :class="{ 'is-pip': stage === 'story' || stage === 'invite' }"
     />
 
     <!-- 台词气泡（DOM 文字，中文渲染清晰） -->
@@ -143,32 +207,43 @@ onBeforeUnmount(() => {
       <p class="bubble-text">{{ plant.greeting }}</p>
       <button class="btn-listen" @click="emit('play')">
         <span class="btn-icon">▶</span>
-        <span>听听我的故事吧！</span>
+        <span>听故事</span>
       </button>
     </div>
 
-    <!-- 画中画：故事视频为主体 -->
-    <div v-if="stage === 'story'" class="pip">
+    <!-- 故事铺满 1920×1080 画面，角色叠在右下角 -->
+    <div v-if="stage === 'story'" class="story-screen">
       <video
+        v-if="!storyMissing"
         :ref="(el) => (videoRef = el as HTMLVideoElement)"
-        class="pip-video"
-        :src="plant.video"
-        :poster="`/assets/poster/${plant.id}.jpg`"
-        controls
+        :key="storySrc"
+        class="story-video"
+        :src="storySrc"
         autoplay
         playsinline
+        @loadeddata="startPlayback"
         @ended="onVideoEnded"
         @error="onVideoError"
       />
-      <div class="pip-caption">{{ plant.storyTitle }}</div>
+      <audio v-if="narrationSrc" ref="audioRef" :src="narrationSrc" />
+      <div v-else class="story-missing">
+        <p>{{ plant.name }}的故事片段还没到。苹婆和猪笼草可以看。</p>
+        <button class="btn-find" type="button" @click="emit('ended')">去找它</button>
+      </div>
+      <div v-if="currentLine" class="story-hud">
+        <p class="pip-caption">{{ currentLine }}</p>
+        <div class="story-steps" :aria-label="`第 ${clipIndex + 1} 段，共 ${storyClips.length} 段`">
+          <span v-for="(_, i) in storyClips" :key="i" :class="{ on: i <= clipIndex }" />
+        </div>
+      </div>
     </div>
 
     <!-- 视频结束后的寻找邀请 -->
     <div v-if="stage === 'invite'" class="bubble bubble-invite">
       <p class="bubble-text">{{ plant.invitation }}</p>
-      <button class="btn-find" @click="emit('invite')">
+      <button class="btn-find" @click="emit('find')">
         <span class="btn-pin">📍</span>
-        <span>去找我吧！</span>
+        <span>去找它</span>
       </button>
     </div>
   </div>
@@ -193,33 +268,31 @@ onBeforeUnmount(() => {
 /* 角色 */
 .character {
   position: absolute;
-  left: 1180px;
-  bottom: 40px;
-  width: 620px;
-  height: auto;
+  right: 24px;
+  bottom: 0;
+  width: auto;
+  height: 900px;
+  max-width: 720px;
+  object-fit: contain;
+  object-position: bottom center;
   z-index: 20;
   filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.4));
   pointer-events: none;
 }
 .character.is-pip {
-  width: 360px;
-  left: 1490px;
-  bottom: 24px;
-}
-.character.is-left {
-  left: 60px;
-  bottom: 30px;
-  width: 660px;
+  height: 420px;
+  right: 16px;
+  bottom: 8px;
 }
 
 /* 气泡 */
 .bubble {
   position: absolute;
-  left: 120px;
-  top: 190px;
-  width: 780px;
-  padding: 34px 44px 30px;
-  border-radius: 48px;
+  right: 680px;
+  top: 250px;
+  width: 680px;
+  padding: 28px 36px 24px;
+  border-radius: 40px;
   background: linear-gradient(180deg, #fffdf2 0%, #f6ecd2 100%);
   border: 5px solid #ffffff;
   box-shadow: 0 14px 0 rgba(0, 0, 0, 0.16);
@@ -228,11 +301,11 @@ onBeforeUnmount(() => {
 .bubble::after {
   content: '';
   position: absolute;
-  right: -46px;
-  bottom: 70px;
+  right: -28px;
+  top: 42%;
   width: 0;
   height: 0;
-  border: 26px solid transparent;
+  border: 24px solid transparent;
   border-left-color: #fffdf2;
   filter: drop-shadow(4px 0 0 #ffffff);
 }
@@ -284,25 +357,64 @@ onBeforeUnmount(() => {
   font-size: 34px;
 }
 
-/* 画中画 */
-.pip {
+/* 故事画面铺满展项，不再嵌一块小窗 */
+.story-screen {
   position: absolute;
-  left: 84px;
-  top: 150px;
-  width: 1180px;
-  z-index: 25;
+  inset: 0;
+  z-index: 10;
+  background: #000;
 }
-.pip-video {
+.story-video {
   width: 100%;
-  border-radius: 22px;
-  border: 5px solid #ffffff;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  height: 100%;
+  object-fit: contain;
   background: #000;
   display: block;
 }
+.story-missing {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  color: #fffdf2;
+  font-size: 40px;
+  font-weight: 800;
+}
+.story-missing p {
+  margin: 0;
+}
+.step-back {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  z-index: 40;
+  padding: 12px 28px;
+  border: 3px solid #3a2a08;
+  border-radius: 999px;
+  background: rgba(255, 248, 220, 0.94);
+  color: #3a2a08;
+  font-size: 26px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+.story-hud {
+  position: absolute;
+  left: 36px;
+  top: 28px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 760px;
+}
 .pip-caption {
-  margin-top: 14px;
   display: inline-block;
+  margin: 0;
   padding: 8px 28px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
@@ -310,10 +422,23 @@ onBeforeUnmount(() => {
   font-size: 26px;
   font-weight: 800;
 }
+.story-steps {
+  display: flex;
+  gap: 8px;
+}
+.story-steps span {
+  width: 36px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.story-steps span.on {
+  background: #ffe08a;
+}
 
 .bubble-invite {
-  left: 120px;
-  top: 260px;
-  width: 820px;
+  right: 680px;
+  top: 280px;
+  width: 680px;
 }
 </style>

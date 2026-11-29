@@ -5,19 +5,82 @@
  * 场景是一张 1920×1080 平面插画（3D 卡通风格），植物用 DOM 图层叠加。
  * 游客点击植物 → 触发「发现」→ 进入角色流程。
  */
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { PLANTS, HOME_COPY, type PlantId } from '../data/plants'
+
+const SCENE_URL = '/exhibit-art/scene-home.jpg'
+
+const CLUE_SRC: Record<PlantId, string> = {
+  pingpo: '/exhibit-art/clues/clue-pingpo.png',
+  zhulongcao: '/exhibit-art/clues/clue-zhulongcao.png',
+  beiyezong: '/exhibit-art/clues/clue-beiyezong.png',
+  keke: '/exhibit-art/clues/clue-keke.png',
+  lizhi: '/exhibit-art/clues/clue-lizhi.png',
+}
+
+/** 点中之后、亮相之前。只换已经画好的图，晃一下就停。 */
+const DISCOVER_FRAMES: Record<PlantId, string[]> = {
+  pingpo: ['/exhibit-art/clues/pingpo-pod-closed.png', '/exhibit-art/clues/pingpo-pod-open.png'],
+  zhulongcao: ['/exhibit-art/clues/clue-zhulongcao.png'],
+  beiyezong: ['/exhibit-art/clues/clue-beiyezong.png'],
+  keke: ['/exhibit-art/clues/clue-keke.png', '/exhibit-art/clues/clue-keke-cut.png'],
+  lizhi: ['/exhibit-art/clues/clue-lizhi.png', '/exhibit-art/clues/clue-lizhi-cut.png'],
+}
 
 const props = defineProps<{
   discovered: Set<PlantId>
-  /** 某株植物是否正在被发现（用于播放晃动动画） */
+  /** 某株植物是否正在被发现 */
   activeId: PlantId | null
+  /** 停在主界面上播发现动作 */
+  found: boolean
 }>()
 
-const emit = defineEmits<{ (e: 'discover', id: PlantId): void }>()
+const emit = defineEmits<{
+  (e: 'discover', id: PlantId): void
+  (e: 'greet'): void
+}>()
 
-/** 每个植物的可点击半径（相对基准 1920） */
-const HIT_RADIUS = 92
+const frameIndex = ref(0)
+const swaying = ref(false)
+let beatTimers: number[] = []
+
+const discoverSrc = computed(() => {
+  if (!props.activeId) return ''
+  const frames = DISCOVER_FRAMES[props.activeId]
+  return frames[Math.min(frameIndex.value, frames.length - 1)]
+})
+
+function clearBeat() {
+  beatTimers.forEach((id) => window.clearTimeout(id))
+  beatTimers = []
+}
+
+watch(
+  () => props.found,
+  (on) => {
+    clearBeat()
+    frameIndex.value = 0
+    swaying.value = false
+    if (!on || !props.activeId) return
+    const frames = DISCOVER_FRAMES[props.activeId]
+    const swayFirst = props.activeId !== 'pingpo'
+    swaying.value = swayFirst
+    if (frames.length > 1) {
+      beatTimers.push(window.setTimeout(() => {
+        swaying.value = false
+        frameIndex.value = 1
+      }, 900))
+      beatTimers.push(window.setTimeout(() => emit('greet'), 2100))
+    } else {
+      beatTimers.push(window.setTimeout(() => emit('greet'), 1400))
+    }
+  },
+)
+
+onBeforeUnmount(clearBeat)
+
+/** 线索图边长（相对 1920×1080 画面） */
+const CLUE_SIZE = 300
 
 function onPlantClick(id: PlantId) {
   emit('discover', id)
@@ -29,7 +92,7 @@ const plants = computed(() => PLANTS)
 <template>
   <div class="scene">
     <!-- 场景底图（温室丛林插画） -->
-    <img class="scene-bg" src="/assets/scene-greenhouse.jpg" alt="热带温室丛林" />
+    <img class="scene-bg" :src="SCENE_URL" alt="热带温室丛林" />
 
     <!-- 标题牌 -->
     <div class="title-plaque">
@@ -44,9 +107,14 @@ const plants = computed(() => PLANTS)
       <span class="hint-text">{{ HOME_COPY.hint }}</span>
     </div>
 
+    <div v-if="found && activeId" class="discover">
+      <img class="discover-clue" :class="{ sway: swaying }" :src="discoverSrc" :alt="activeId" />
+    </div>
+
     <!-- 可点击的隐藏植物 -->
     <button
       v-for="p in plants"
+      v-show="!found"
       :key="p.id"
       class="hotspot"
       :class="{
@@ -56,12 +124,13 @@ const plants = computed(() => PLANTS)
       :style="{
         left: `${p.hotspot.x}%`,
         top: `${p.hotspot.y}%`,
-        width: `${HIT_RADIUS * 2}px`,
-        height: `${HIT_RADIUS * 2}px`,
+        width: `${CLUE_SIZE}px`,
+        height: `${CLUE_SIZE}px`,
       }"
       :aria-label="`发现${p.name}`"
       @click="onPlantClick(p.id)"
     >
+      <img class="clue" :src="CLUE_SRC[p.id]" :alt="p.name" />
       <span class="hotspot-ring" />
       <span class="hotspot-label">{{ p.name }}</span>
     </button>
@@ -124,8 +193,9 @@ const plants = computed(() => PLANTS)
 .hint-bar {
   position: absolute;
   left: 50%;
-  top: 268px;
+  bottom: 28px;
   transform: translateX(-50%);
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -139,16 +209,6 @@ const plants = computed(() => PLANTS)
 }
 .hint-hand {
   font-size: 40px;
-  animation: point 1.4s ease-in-out infinite;
-}
-@keyframes point {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
 }
 
 /* ---- 植物热区 ---- */
@@ -162,33 +222,22 @@ const plants = computed(() => PLANTS)
   display: grid;
   place-items: center;
 }
+.clue {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
 .hotspot-ring {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
-  border: 4px dashed rgba(255, 231, 150, 0.55);
+  border: 5px solid rgba(255, 224, 138, 0.95);
+  box-shadow: 0 0 0 8px rgba(255, 224, 138, 0.25);
+  pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s;
-}
-.hotspot:hover .hotspot-ring,
-.hotspot.is-active .hotspot-ring {
-  opacity: 1;
-}
-.hotspot.is-active .hotspot-ring {
-  border-style: solid;
-  border-color: #ffe08a;
-  animation: pulse 1.1s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 224, 138, 0.55);
-  }
-  50% {
-    transform: scale(1.08);
-    box-shadow: 0 0 0 18px rgba(255, 224, 138, 0);
-  }
+  transition: opacity 0.15s ease;
 }
 .hotspot-label {
   position: absolute;
@@ -203,10 +252,41 @@ const plants = computed(() => PLANTS)
   font-weight: 800;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity 0.15s ease;
 }
+.discover {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 21, 13, 0.28);
+}
+.discover-clue {
+  width: 640px;
+  height: 640px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.4));
+}
+.discover-clue.sway {
+  animation: sway-once 0.9s ease-in-out 1;
+}
+@keyframes sway-once {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-7deg);
+  }
+  70% {
+    transform: rotate(5deg);
+  }
+}
+.hotspot:hover .hotspot-ring,
 .hotspot:hover .hotspot-label,
-.hotspot.is-active .hotspot-label {
+.hotspot:focus-visible .hotspot-ring,
+.hotspot:focus-visible .hotspot-label {
   opacity: 1;
 }
 </style>
