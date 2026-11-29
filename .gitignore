@@ -32,10 +32,10 @@ lerna-debug.log*
 .DS_Store
 Thumbs.db
 
-# 生成的媒体（体积大，用脚本另行产出）
-app/public/media/*.mp4
+# 生成的媒体
+# 成片与逐镜片段（media/*.mp4、clips/*.mp4）已入库，仓库是完整可运行的交付物。
+# 仅排除未使用的 webm 转码格式。
 app/public/media/*.webm
-app/public/clips/*.mp4
 
 # 本地环境
 .env
