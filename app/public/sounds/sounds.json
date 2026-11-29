@@ -1,0 +1,56 @@
+[
+  {
+    "file": "click.mp3",
+    "note": "主按钮（听故事 / 去找它）点击",
+    "duration": 0.12,
+    "bytes": 2733
+  },
+  {
+    "file": "tap.mp3",
+    "note": "次级按钮或轻点，作为 click 的弱化版",
+    "duration": 0.1,
+    "bytes": 2733
+  },
+  {
+    "file": "confirm.mp3",
+    "note": "点击「听故事」后切入画中画",
+    "duration": 0.55,
+    "bytes": 9645
+  },
+  {
+    "file": "back.mp3",
+    "note": "点击「返回」退出当前步骤",
+    "duration": 0.5,
+    "bytes": 8877
+  },
+  {
+    "file": "appear.mp3",
+    "note": "角色被发现、探头亮相",
+    "duration": 0.9,
+    "bytes": 15405
+  },
+  {
+    "file": "complete.mp3",
+    "note": "故事播放结束、转入「去找它」邀请",
+    "duration": 0.95,
+    "bytes": 16173
+  },
+  {
+    "file": "locate.mp3",
+    "note": "地图上定位真实植株位置",
+    "duration": 0.22,
+    "bytes": 4653
+  },
+  {
+    "file": "transition.mp3",
+    "note": "界面状态切换的轻柔 whoosh",
+    "duration": 0.7,
+    "bytes": 12333
+  },
+  {
+    "file": "transition-out.mp3",
+    "note": "退出画中画回到主界面的反向 whoosh",
+    "duration": 0.7,
+    "bytes": 10413
+  }
+]
