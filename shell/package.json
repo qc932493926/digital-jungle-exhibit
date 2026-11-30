@@ -1,0 +1,13 @@
+{
+  "name": "digital-jungle-kiosk",
+  "private": true,
+  "version": "0.1.0",
+  "description": "触屏外壳。只全屏打开展项网页，不含植物、故事或界面逻辑。做法参照 scimusmn/stele。",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.4.11"
+  }
+}

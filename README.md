@@ -15,7 +15,7 @@
 | 项 | 说明 |
 |---|---|
 | 交互形态 | 游客在虚拟温室丛林中寻找 5 株隐藏植物，点击后触发角色对话、播放 30 秒故事视频、引导至馆内地图 |
-| 运行形态 | 1920×1080 横版，离线一体机，Electron 壳 + 全屏 kiosk 模式 |
+| 运行形态 | 1920×1080 横版。内容在 `app/`，上墙时用 `shell/` 全屏打开这个网页。两层不要写在一起 |
 | 视频 | 每株 1 条 30 秒故事视频，画中画播放（视频为主体，角色位于右下角） |
 | 云依赖 | **运行时零云依赖**。素材（图像/视频）产出后全部本地化 |
 | 当前阶段 | 视频角色已完成 5 条成片 + 46 条逐镜片段 + 46 条旁白 + 9 个界面音效；等待**视觉复核**与**程序侧接线** |
@@ -119,7 +119,8 @@ Hailuo-2.3 走订阅额度，1080P 也正好对得上 1920×1080。
 │   ├── mc.py                   # mcode-tools CLI 封装
 │   ├── ark_client/ark_gen/ark_assemble.py   # 另一条视频通道（带音轨）备选实现
 │   └── assets/audio(46) + assets/music(5)    # 已生成的音频素材（随仓库走，可免额度复用）
-├── app/                        # Vue 3 交互应用
+├── app/                        # Vue 3 交互应用。植物、故事、六屏只在这里
+├── shell/                      # 触屏外壳。只打开一个网址，参照 scimusmn/stele
 │   ├── src/
 │   │   ├── App.vue             # 根组件，状态机编排
 │   │   ├── components/
@@ -159,11 +160,25 @@ npm run build        # 产出静态文件到 dist/
 
 调试参数：`?debug=1` 显示当前阶段与 idle 倒计时。
 
+### 4.1 触屏外壳（与内容解耦）
+
+外壳在 `shell/`，做法对照 [scimusmn/stele](https://github.com/scimusmn/stele)：全屏打开已经做好的网页。开发规范写在 `.cursor/rules/kiosk-shell.mdc`。
+
+壳只知道一个 URL、全屏、工作人员快捷键，以及空闲后重新打开这个 URL。它不读取 `app/src`，不知道五株植物，也不知道当前停在找一找、故事还是地图。展项的返回、台词、视频和 120 秒回首页留在 `app/`。
+
+```bash
+cd shell
+npm install
+npm start
+```
+
+默认打开开发地址 `http://127.0.0.1:5173/`。`Ctrl+,` 改地址。改植物或故事时不要改 `shell/`。
+
 **素材与部署**：视频 `app/public/media/<plantId>.mp4`，H.264+AAC、1920×1080、30fps、`-movflags +faststart`；
 所有资源本地相对路径，无外链；触摸硬化（禁选中/右键/缩放/下拉刷新，隐藏光标）；
 无操作回首页用页面层 `useIdleReset` + 壳层 `powerMonitor.getSystemIdleTime()` 双保险。
 
-**技术选型**：Vue 3 + Vite + TypeScript + GSAP + 原生 `<video>` + Electron 壳，无 3D/渲染引擎。
+**技术选型**：内容是 Vue 3 + Vite + TypeScript + GSAP + 原生 `<video>`，无 3D 引擎。上墙的全屏外壳单独在 `shell/`，不把界面逻辑做进 Electron。
 完整论证见 `docs/技术选型调研_互动网页框架与视频生成可行性.md`。
 
 ---

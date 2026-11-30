@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>外壳设置</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", sans-serif;
+      background: #102018;
+      color: #f4f0e4;
+    }
+    main {
+      max-width: 640px;
+      margin: 48px auto;
+      padding: 28px;
+    }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    p { line-height: 1.5; color: #c9d4c4; }
+    label { display: block; margin: 18px 0 6px; font-weight: 700; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 22px;
+      padding: 10px 22px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>外壳设置</h1>
+    <p>这里只填写要全屏打开的网页地址。植物、故事和按钮不在这一层配置。</p>
+    <form id="form">
+      <label for="url">网页地址</label>
+      <input id="url" name="url" type="url" required />
+      <label for="idle">空闲多少秒后重新打开这个地址</label>
+      <input id="idle" name="idle" type="number" min="30" step="1" required />
+      <button type="submit">保存并打开</button>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById('form')
+    const url = document.getElementById('url')
+    const idle = document.getElementById('idle')
+    kioskShell.getConfig().then((config) => {
+      url.value = config.url
+      idle.value = String(config.idleReloadSeconds)
+    })
+    form.addEventListener('submit', (event) => {
+      event.preventDefault()
+      kioskShell.setConfig({
+        url: url.value.trim(),
+        idleReloadSeconds: Number(idle.value),
+      })
+    })
+  </script>
+</body>
+</html>

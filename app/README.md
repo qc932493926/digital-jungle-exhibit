@@ -51,3 +51,4 @@ public/
 - **切勿在 resize 时 reload**：无人值守展项会自重启
 - **视频必须由点击触发**：浏览器 autoplay 策略限制
 - `cursor: none` 是刻意的：展机为纯触屏，隐藏鼠标指针
+- 全屏外壳在 `../shell/`。这里不要写 kiosk 窗口、快捷键或 Electron。壳也不要反过来读本目录的源码
